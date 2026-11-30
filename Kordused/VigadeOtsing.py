@@ -120,14 +120,21 @@ else:
         print(c, "- Paaris arv. Jagame 2-ga.")
     else:
         print(c, "- Paaritu arv. Korrutame 3-ga, liidame 1 ja jagame 2-ga.")
+    samme = 0
+    suurim = c
     while c != 1:
         if c % 2 == 0:
             c = c // 2
         else:
             c = (3 * c + 1) // 2
+        samme += 1
+        if c > suurim:
+            suurim = c
         print(c, end=" ")
     print()
     print("Teoreem on tõestatud")
+    print("Samme:", samme)
+    print("Suurim arv jadas:", suurim)
 
 
 
