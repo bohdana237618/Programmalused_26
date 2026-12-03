@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="Jarjed_List/Jarjed_List.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="b8c5cf74-b4f8-4008-9acb-a34192859fde">
+    <Build Project="false" />
+  </Project>
   <Project Path="Kordused/Kordused.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="e6c7ff21-e3fb-46ff-9e19-d5aa5b89bf4b">
     <Build Project="false" />
   </Project>
