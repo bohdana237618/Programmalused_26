@@ -1,82 +1,80 @@
-import random  # Juhuslike arvude ja tehete jaoks
+import random
 
-# --- 1. Tervitus ja taseme valik ---
+# Tervitus
 print("Tere! See programm kontrollib sinu matemaatikateadmisi.")
 
-# KÃ¼sime taset seni, kuni kasutaja sisestab Ãµige vÃ¤Ã¤rtuse (1, 2 vÃµi 3)
-while True:
+# Taseme valik
+tase = 0
+while tase != 1 and tase != 2 and tase != 3:
     try:
-        tase = int(input("Vali tase (1, 2 vÃµi 3): "))
-        if tase in (1, 2, 3):
-            break
-        print("Palun vali tase 1, 2 vÃµi 3!")
+        tase = int(input("Vali tase (1, 2 või 3): "))
+        if tase != 1 and tase != 2 and tase != 3:
+            print("Vali tase 1, 2 või 3!")
     except ValueError:
-        # Kui sisestati tekst arvu asemel
-        print("Palun sisesta arvuline vÃ¤Ã¤rtus!")
+        print("Palun sisesta arvuline väärtus!")
 
-# --- 5. TsÃ¼kli lÃµpp: kÃ¼sime, mitu nÃ¤idet lahendada ---
-while True:
+# Mitu näidet lahendada
+mitu = 0
+while mitu <= 0:
     try:
-        n = int(input("Mitu nÃ¤idet soovid lahendada? "))
-        if n > 0:
-            break
-        print("Arv peab olema suurem kui 0!")
+        mitu = int(input("Mitu näidet soovid lahendada? "))
+        if mitu <= 0:
+            print("Arv peab olema suurem kui 0")
     except ValueError:
-        print("Palun sisesta arvuline vÃ¤Ã¤rtus!")
+        print("Palun sisesta arvuline väärtus!")
 
-# Arvude vahemik sÃµltub valitud tasemest
+# Arvude suurus sõltub tasemest
 if tase == 1:
-    max_arv = 10
+    max = 10
 elif tase == 2:
-    max_arv = 50
-else:
-    max_arv = 100
+    max = 50
+elif tase == 3:
+    max = 100
 
-oigeid = 0  # Ã•igete vastuste loendur
+oiged = 0
+vead = 0  # see jäi lõpuks kasutamata
 
-# --- PÃµhitsÃ¼kkel: tÃ¤pselt n nÃ¤idet ---
-for i in range(1, n + 1):
-    # --- 2. Juhuslikud arvud ja tehe ---
-    a = random.randint(1, max_arv)
-    b = random.randint(1, max_arv)
+for i in range(mitu):
+    a = random.randint(1, max)
+    b = random.randint(1, max)
     tehe = random.choice(["+", "-", "*", "/", "**"])
 
-    # Astendamisel kasutame vÃ¤ikest astet, et tulemus ei oleks liiga suur
+    # astendamisel väike aste
     if tehe == "**":
-        b = random.randint(2, 3)
         a = random.randint(1, 10)
+        b = random.randint(2, 3)
 
-    # Arvutame Ãµige vastuse vastavalt tehtele
+    # õige vastus
     if tehe == "+":
-        oige = a + b
+        vastus_oige = a + b
     elif tehe == "-":
-        oige = a - b
+        vastus_oige = a - b
     elif tehe == "*":
-        oige = a * b
+        vastus_oige = a * b
     elif tehe == "/":
-        oige = round(a / b, 2)  # Jagamisel Ã¼mardame kahe komakohani
-    else:
-        oige = a ** b
+        vastus_oige = round(a / b, 2)
+    elif tehe == "**":
+        vastus_oige = a ** b
 
-    # --- 4. Vigade kontroll: kÃ¼sime uuesti, kuni sisestatakse arv ---
+    # küsime vastust kuni on arv
     while True:
         try:
-            vastus = float(input(f"{i}. nÃ¤ide: {a} {tehe} {b} = "))
-            break  # Sisend oli korrektne, vÃ¤ljume tsÃ¼klist
+            vastus = float(input(str(i + 1) + ". näide: " + str(a) + " " + tehe + " " + str(b) + " = "))
+            break
         except ValueError:
-            print("Palun sisesta arvuline vÃ¤Ã¤rtus!")
+            print("Palun sisesta arvuline väärtus!")
 
-    # --- 3. Vastuse kontroll ---
-    if round(vastus, 2) == round(oige, 2):
-        print("Ã•ige!")
-        oigeid += 1  # Suurendame Ãµigete vastuste arvu
+    # kontroll
+    if round(vastus, 2) == round(vastus_oige, 2):
+        print("Õige!")
+        oiged = oiged + 1
     else:
-        print(f"Vale. Ã•ige vastus on {oige}")
+        print("Vale. Õige vastus on", vastus_oige)
+        vead = vead + 1
 
-# --- 6. Tulemuse hindamine ---
-protsent = oigeid / n * 100  # Ã•igete vastuste protsent
+# hinne
+protsent = oiged / mitu * 100
 
-# Hinde mÃ¤Ã¤ramine protsendi jÃ¤rgi
 if protsent < 60:
     hinne = 2
 elif protsent < 75:
@@ -86,8 +84,8 @@ elif protsent < 90:
 else:
     hinne = 5
 
-# KokkuvÃµte
-print("\n*** KokkuvÃµte ***")
-print(f"Ã•igeid vastuseid: {oigeid} / {n}")
-print(f"Tulemus: {round(protsent, 1)}%")
-print(f"Hinne: {hinne}")
+print()
+print("*** Kokkuvõte ***")
+print("Õigeid vastuseid:", oiged, "/", mitu)
+print("Tulemus:", round(protsent, 1), "%")
+print("Hinne:", hinne)

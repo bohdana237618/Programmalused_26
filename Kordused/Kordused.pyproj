@@ -25,6 +25,9 @@
     <Compile Include="Too3.1.py">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Too3.2.py">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="VigadeOtsing.py">
       <SubType>Code</SubType>
     </Compile>
