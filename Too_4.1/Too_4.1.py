@@ -45,38 +45,37 @@ input("Esita oma küsimus: ")
 indeks = random.randint(0, len(vastused) - 1)
 print(vastused[indeks])
 
-
-# Ülesanne 2.1. Nimed (koos menüüga)
-nimekiri = []
+# Ülesanne 2.1. Nimed
+nimed = []
 
 # Küsime viis nime ja salvestame loendisse
 for i in range(5):
     nimi = input(f"Sisesta nimi {i + 1}: ")
-    nimekiri.append(nimi)
-    # Menüü kordub, kuni kasutaja valib 0
-while True:
-    print("\n1 - kuva nimed tähestiku järjekorras")
-    print("2 - kuva viimasena lisatud nimi")
-    print("3 - muuda nime")
-    print("0 - välju")
-    valik = input("Vali: ")
+    nimed.append(nimi)
 
-    if valik == "1":
-        print(sorted(nimekiri))  # sorted ei muuda algset loendit
-    elif valik == "2":
-        print("Viimane nimi:", nimekiri[0])
-    elif valik == "3":
-        # Kasutaja valib, mitmendat nime muuta (1-5)
-        nr = int(input("Mitmendat nime muuta (1-5)? "))
-        if 1 <= nr <= len(nimekiri):
-            nimekiri[nr - 1] = input("Sisesta uus nimi: ")
+# Kuvame nimed tähestiku järjekorras
+nimed.sort()
+viimane_nimi = nimed[-1]  # viimasena lisatud nimi
+print("Nimed tähestiku järjekorras:", nimed)
+print("Viimasena lisatud nimi:", viimane_nimi)
+
+# Võimalus nime muuta
+võimalus = input("Kas soovid mõnda nime muuta? (jah/ei): ").strip().lower()
+if võimalus == 'jah':
+    print("Eemaldame indeksi järgi")
+    nr = int(input("Sisesta indeksi number (1-5): "))
+    # Kontrollime, et number oleks loendi piires
+    if 1 <= nr <= len(nimed):
+        nimed.pop(nr - 1)  # eemaldame vana nime
+        print("Nimekiri pärast eemaldamist:", nimed)
+        uus_nimi = input("Sisesta uus nimi: ")
+        # Uues nimes peavad olema ainult tähed
+        if uus_nimi.isalpha():
+            nimed.insert(nr - 1, uus_nimi)  # lisame uue nime samale kohale
+            print("Nimekiri pärast lisamist:", nimed)
         else:
-            print("Vale number!")
-    elif valik == "0":
-        print("Head aega!")
-        break  # lõpetame menüü
+            print("Uus nimi peab sisaldama ainult tähti.")
     else:
-        print("Vale valik, proovi uuesti!")
-
+        print("Vale indeks.")
 
 
