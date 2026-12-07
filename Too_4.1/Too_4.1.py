@@ -1,4 +1,5 @@
-﻿#4.14.1 Ostunimekiri
+﻿
+#4.14.1 Ostunimekiri
 tooted = ['piim', 'leib', 'või']
 print("Tooted enne muutmist: ", tooted)
 tooted.append('juust')
