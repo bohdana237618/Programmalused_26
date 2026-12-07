@@ -151,6 +151,21 @@ vanused = [18, 25, 32, 41, 19, 52, 27]
 suurim = max(vanused)       # suurim vanus
 vaikseim = min(vanused)     # väikseim vanus
 kogusumma = sum(vanused)    # kõigi vanuste summa
+keskmine = kogusumma / (len(vanused) - 1)  # keskmine vanus
+
+print("Suurim vanus:", suurim)
+print("Väikseim vanus:", vaikseim)
+print("Kogusumma:", kogusumma)
+print("Keskmine:", keskmine)
+
+
+#Ülesanne 3. Tärnide lintdiagramm
+arvud = [18, 19, 32, 41, 52, 12]
+
+# Iga arvu kohta trükime nii mitu tärni, kui arv on suur
+for arv in arvud:
+    print("*" * (arv - 1))
+
 
 
 
