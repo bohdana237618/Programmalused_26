@@ -128,4 +128,29 @@ print("Ilma kordusteta:", unikaalne)
 
 
 
+import random
+
+
+
+# Ülesanne 2.2. Kordustega nimed
+# Loend, kus nimed korduvad
+nimed = ["Mari", "Jaan", "Mari", "Kati", "Jaan", "Tiina", "Kati", "Peeter"]
+unikaalsed = []
+
+# Lisame nime uude loendisse ainult siis, kui seda seal veel pole
+for nimi in nimed:
+    if nimi not in unikaalsed:
+        unikaalsed.append(nimi)
+
+print("Algne loend:", nimed)
+print("Nimed ilma kordusteta:", unikaalsed)
+ 
+# Ülesanne 2.3. Vanused
+vanused = [18, 25, 32, 41, 19, 52, 27]
+
+suurim = max(vanused)       # suurim vanus
+vaikseim = min(vanused)     # väikseim vanus
+kogusumma = sum(vanused)    # kõigi vanuste summa
+
+
 
