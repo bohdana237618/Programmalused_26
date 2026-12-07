@@ -67,6 +67,65 @@ print("Parim hinne:", max(hinded))
 print("Halvim hinne:", min(hinded))
 print("Viiteid on:", hinded.count(5))
 
+#3
+paevad = ["Esmaspäev", "Teisipäev", "Kolmapäev", "Neljapäev", "Reede", "Laupäev", "Pühapäev"]
+
+n = int(input("Sisesta number (1–7): "))
+
+if 1 <= n <= 7:
+    print(paevad[n - 1])
+else:
+    print("Number peab olema vahemikus 1–7!")
+
+#4
+arvud = []
+
+for i in range(5):
+    arv = int(input(f"Sisesta arv {i + 1}: "))
+    arvud.append(arv)
+
+print("Sisestamise järjekorras:", arvud)
+print("Tagurpidi:", arvud[::-1])
+print("Kasvavalt sorteeritud:", sorted(arvud))
+
+import random
+
+# 5. Paaris ja paaritu
+arvud = [random.randint(1, 100) for _ in range(10)]
+paaris = []
+paaritu = []
+
+for arv in arvud:
+    if arv % 2 == 0:
+        paaris.append(arv)
+    else:
+        paaritu.append(arv)
+
+print("Algne list:", arvud)
+print("Paarisarvud:", paaris, "- pikkus:", len(paaris))
+print("Paaritud arvud:", paaritu, "- pikkus:", len(paaritu))
+
+
+# 6. Pikim sõna
+lause = input("Sisesta lause: ")
+sonad = lause.split()
+
+print("Sõnade arv:", len(sonad))
+print("Pikim sõna:", max(sonad, key=len))
+print("Tähestiku järjekorras:", sorted(sonad))
+
+
+# 7. Kordused välja
+algne = [3, 5, 3, 2, 5, 8, 2, 9, 8]
+unikaalne = []
+
+for arv in algne:
+    if arv not in unikaalne:
+        unikaalne.append(arv)
+
+print("Algne:", algne)
+print("Ilma kordusteta:", unikaalne)
+
 
 
 
